@@ -1,20 +1,20 @@
 # Better Git Privacy Policy
 
-Last updated: October 19, 2026
+Last updated: December 1, 2026
 
-**We do not collect or store your source code, repository history, credentials, or usage data through Better Git. The plugin does not send this information to us.**
+**Better Git processes repository data locally and includes no usage analytics. Error and UI freeze reports sent through JetBrains Marketplace are accessible to the maintainer and may contain diagnostic information as described below.**
 
 Better Git runs locally in your IDE. When a feature connects to a Git host, avatar service, or AI provider, it communicates directly with that service, without passing through a Better Git server. Those services handle the data under their own policies. Settings, caches, saved API keys, and exported reports use local storage as described below. Author photos are enabled by default and can be disabled in settings.
 
 This policy explains how Better Git, a JetBrains IDE plugin maintained by **isitannarli**, processes information. In this policy, "we" and "us" refer to the maintainer. It covers the plugin itself; your IDE, Git hosting services, and AI providers have their own privacy practices.
 
-Better Git requires no Better Git account and includes no advertising, usage analytics, or automatic crash-reporting service.
+Better Git requires no Better Git account and includes no advertising or usage analytics. It integrates with the IDE's built-in JetBrains Marketplace error reporting; report submission follows the user's IDE reporting settings.
 
 ## Local repository data
 
 Better Git reads repository and editor information to provide commit graphs, blame, file and selection history, diffs, working changes, branches, stashes, insights, and reports. This information can include source code, unsaved editor content, file paths, remote URLs, branch and tag names, commit hashes and messages, author names and email addresses, and timestamps.
 
-This processing takes place locally through the IDE and your Git installation. Repository content is sent outside your computer only through the external features and Git operations described below.
+This processing takes place locally through the IDE and your Git installation. Repository content is sent outside your computer only through the external features, Git operations, and diagnostic reporting described below.
 
 ## Author photos
 
@@ -62,6 +62,16 @@ Provider retention, use for model improvement, processing locations, and deletio
 - [Google Gemini API Terms](https://ai.google.dev/gemini-api/terms)
 - [Anthropic Privacy Policy](https://www.anthropic.com/legal/privacy)
 
+## Error and UI freeze reports
+
+Better Git registers the built-in JetBrains Marketplace error handler for exceptions and IDE freezes attributed to the plugin. Reports are sent to JetBrains and made available to the maintainer through the plugin's Marketplace management page to investigate and fix problems. Better Git does not operate a separate reporting server.
+
+You can review technical details and consent to sharing a report with the plugin author through the IDE's error-reporting dialog. If you enable **Send error reports to JetBrains automatically** in your IDE, reports can instead be sent in the background without an additional prompt. Adding this integration does not change that IDE setting.
+
+Reports can include IDE, plugin, and operating system versions, error messages, stack traces, thread dumps, comments, and diagnostic attachments. Freeze reports may also include CPU snapshots and performance metrics. Diagnostic content can contain file paths or other project or personal information present in errors and attachments. Review the details before submitting a manual report.
+
+You can disable automatic error reporting in your IDE and choose not to submit manual reports. Report handling by JetBrains is covered by [JetBrains' Privacy Notice](https://www.jetbrains.com/legal/docs/privacy/privacy/). See [JetBrains Marketplace error reporting](https://plugins.jetbrains.com/docs/marketplace/error-handler.html) for details of the reporting flow.
+
 ## Credentials and local storage
 
 Cloud AI keys can be entered for a request, read from supported environment variables, or retrieved from the IDE's PasswordSafe. **Remember this key in the IDE password store** is unchecked by default. If you select it, the key is saved through PasswordSafe rather than in Better Git's ordinary settings files. PasswordSafe protection depends on your IDE and operating system configuration.
@@ -80,7 +90,7 @@ Use **Forget saved key** in the AI dialog to remove the selected provider's key 
 
 Settings and saved credentials may remain after uninstalling the plugin. To remove persistent plugin preferences, remove `betterGit.xml` and `betterGitAi.xml` from your IDE's configuration with the IDE closed. Project layout preferences are stored in the project's workspace settings. Delete exported reports separately. Your Git repositories and commit history remain under your control.
 
-Requests concerning information held by a hosting or AI provider should be directed to that provider. Disabling a feature stops future use of that feature; it does not delete information already received by an external service.
+Requests concerning information held by a hosting or AI provider, or by JetBrains through diagnostic reporting, should be directed to that provider. Disabling a feature stops future use of that feature; it does not delete information already received by an external service.
 
 ## Other services and support
 

@@ -6,27 +6,28 @@ import org.jetbrains.kotlin.gradle.dsl.KotlinVersion
 buildscript {
     dependencies {
         // Keep build-only libraries current without adding them to the plugin distribution.
-        classpath(platform("com.fasterxml.jackson:jackson-bom:2.22.4"))
-        classpath(platform("io.smallrye.common:smallrye-common-bom:2.21.1"))
-        classpath(platform("org.jetbrains.kotlinx:kotlinx-serialization-bom:1.12.0"))
+        classpath(platform("com.fasterxml.jackson:jackson-bom:2.23.0"))
+        classpath(platform("io.smallrye.common:smallrye-common-bom:2.22.1"))
+        classpath(platform("org.jetbrains.kotlinx:kotlinx-serialization-bom:1.13.0"))
         constraints {
             listOf(
                 "org.jetbrains.intellij.plugins:structure-base:3.335",
                 "org.jetbrains.intellij.plugins:structure-ide:3.335",
                 "org.jetbrains.intellij.plugins:structure-intellij:3.335",
                 "org.jetbrains.intellij:blockmap:1.0.10",
-                "org.jsoup:jsoup:1.23.2",
+                "org.jsoup:jsoup:1.24.1",
                 "org.atteo:evo-inflector:2.0",
                 "io.undertow:undertow-core:2.4.4.Final",
-                "com.google.code.gson:gson:2.14.0",
-                "com.google.errorprone:error_prone_annotations:2.50.0",
+                "com.google.code.gson:gson:2.15.0",
+                "com.google.errorprone:error_prone_annotations:2.53.0",
+                "com.googlecode.plist:dd-plist:1.31",
                 "com.github.ben-manes.caffeine:caffeine:3.3.1",
-                "com.squareup.okhttp3:okhttp:5.5.0",
+                "com.squareup.okhttp3:okhttp:5.5.1",
                 "com.squareup.okio:okio:3.18.2",
                 "org.jetbrains.kotlinx:kotlinx-coroutines-core-jvm:1.11.0",
                 "commons-codec:commons-codec:1.23.0",
                 "commons-io:commons-io:2.22.0",
-                "org.apache.commons:commons-lang3:3.21.0",
+                "org.apache.commons:commons-lang3:3.22.0",
                 "org.tukaani:xz:1.12",
                 "com.fasterxml.woodstox:woodstox-core:7.3.0",
                 "org.codehaus.woodstox:stax2-api:4.3.2",
@@ -47,7 +48,7 @@ buildscript {
 
 plugins {
     kotlin("jvm") version "2.4.21"
-    id("org.jetbrains.intellij.platform") version "2.19.0"
+    id("org.jetbrains.intellij.platform") version "2.20.1"
 }
 
 group = "io.isitannarli"
@@ -69,8 +70,11 @@ repositories {
 dependencies {
     implementation(project(":core"))
     testImplementation("junit:junit:4.13.2")
+    constraints {
+        testImplementation("org.hamcrest:hamcrest-core:3.0")
+    }
     // The IDE owns test runtime libraries; align the separately resolved compile artifacts.
-    testCompileOnly(platform("com.fasterxml.jackson:jackson-bom:2.22.4"))
+    testCompileOnly(platform("com.fasterxml.jackson:jackson-bom:2.23.0"))
     intellijPlatform {
         val localIde = providers.gradleProperty("localIdePath")
         if (localIde.isPresent) local(localIde.get())
@@ -131,4 +135,4 @@ tasks.test {
     maxHeapSize = "2g"
 }
 
-tasks.wrapper { gradleVersion = "9.8.2"; distributionType = Wrapper.DistributionType.BIN }
+tasks.wrapper { gradleVersion = "9.9.3"; distributionType = Wrapper.DistributionType.BIN }
